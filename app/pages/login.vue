@@ -5,10 +5,10 @@ import type { FormSubmitEvent } from "#ui/types";
 const { loggedIn } = useUserSession();
 const route = useRoute();
 
-const routeQueryParams = route.query;
+const redirectTo = safeRedirect(route.query.redirect);
 
 if (loggedIn.value) {
-  await navigateTo("/app/dashboard");
+  await navigateTo(redirectTo);
 }
 
 definePageMeta({
@@ -55,21 +55,7 @@ async function onSubmit(event: FormSubmitEvent<Schema>) {
         icon: "material-symbols:check-circle-outline",
       });
 
-      const redirect = routeQueryParams.redirect;
-
-      // Only follow same-origin relative paths to prevent open redirects
-      if (
-        typeof redirect === "string" &&
-        redirect.startsWith("/") &&
-        new URL(redirect, window.location.origin).origin ===
-          window.location.origin
-      ) {
-        console.log("redirecting to", redirect);
-
-        window.location.href = redirect;
-      } else {
-        window.location.href = "/app/dashboard";
-      }
+      window.location.href = redirectTo;
     })
     .catch((error) => {
       console.error(error);
