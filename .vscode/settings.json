@@ -1,19 +1,34 @@
 {
-  "files.associations": {
-    "*.css": "tailwindcss"
-  },
-  "css.validate": false,
   "editor.formatOnSave": true,
   "editor.tabSize": 2,
-  "editor.codeActionsOnSave": {
-    "source.fixAll.eslint": "explicit"
+  "editor.defaultFormatter": "oxc.oxc-vscode",
+  "[vue][typescript][javascript][json][jsonc][css][html][markdown][yaml]": {
+    "editor.defaultFormatter": "oxc.oxc-vscode"
   },
-  "eslint.useFlatConfig": true,
-  "vue.codeActions.enabled": false,
-  "editor.hover.enabled": "on",
+  "editor.codeActionsOnSave": {
+    "source.fixAll.oxc": "explicit"
+  },
   "editor.quickSuggestions": {
     "strings": "on"
   },
-  "tailwindCSS.classAttributes": ["active-class", "inactive-class"],
-  "postman.settings.dotenv-detection-notification-visibility": false
+  "files.eol": "\n",
+
+  "oxc.unusedDisableDirectives": "warn",
+
+  "js/ts.tsdk.path": "node_modules/typescript/lib",
+  "js/ts.tsdk.promptToUseWorkspaceVersion": true,
+
+  "vue.codeActions.enabled": false,
+
+  "css.validate": false,
+  "tailwindCSS.experimental.configFile": "app/assets/css/main.css",
+  "tailwindCSS.classAttributes": [
+    "class",
+    "ui",
+    "active-class",
+    "inactive-class"
+  ],
+  "tailwindCSS.experimental.classRegex": [
+    ["ui:\\s*{([^)]*)\\s*}", "(?:'|\"|`)([^']*)(?:'|\"|`)"]
+  ]
 }

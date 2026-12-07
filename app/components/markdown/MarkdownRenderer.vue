@@ -1,4 +1,3 @@
-<!-- eslint-disable vue/no-v-html -->
 <script setup lang="ts">
 import sanitizeHtml from "sanitize-html";
 import { parse } from "marked";
@@ -26,9 +25,9 @@ if (props.content) {
 </script>
 
 <template>
-  <!-- eslint-disable vue/no-v-html -->
+  <!-- v-html is safe here: renderedMarkdown is sanitized with sanitize-html. -->
   <div
-    class="prose prose-md prose-li:text-base prose-li:marker:text-black max-w-none pt-2"
+    class="prose-md prose max-w-none pt-2 prose-li:text-base prose-li:marker:text-black"
     v-html="renderedMarkdown"
   />
 </template>

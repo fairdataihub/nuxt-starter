@@ -1,0 +1,10 @@
+{
+  "$schema": "./node_modules/oxfmt/configuration_schema.json",
+  "printWidth": 80,
+  "sortPackageJson": false,
+  "sortTailwindcss": {
+    "stylesheet": "./app/assets/css/main.css",
+    "attributes": ["active-class", "inactive-class"]
+  },
+  "ignorePatterns": ["pnpm-lock.yaml", "shared/generated/**"]
+}
