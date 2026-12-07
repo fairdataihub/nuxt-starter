@@ -83,7 +83,7 @@ async function onSubmit(event: FormSubmitEvent<Schema>) {
 
         <p class="font-medium text-slate-600">
           Don't have an account?
-          <NuxtLink to="/signup" class="text-primary-500 font-medium">
+          <NuxtLink to="/signup" class="font-medium text-primary-500">
             Sign up
           </NuxtLink>
         </p>
@@ -141,7 +141,7 @@ async function onSubmit(event: FormSubmitEvent<Schema>) {
     <template #footer>
       <p class="text-center text-sm">
         By signing in, you agree to our
-        <NuxtLink to="/signup" class="text-primary-500 text-sm font-medium">
+        <NuxtLink to="/signup" class="text-sm font-medium text-primary-500">
           Terms of Service</NuxtLink
         >.
       </p>

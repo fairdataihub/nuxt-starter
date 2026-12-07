@@ -6,7 +6,7 @@ export default defineNuxtConfig({
 
   devtools: { enabled: true },
 
-  modules: ["@nuxt/ui", "nuxt-auth-utils", "dayjs-nuxt", "@nuxt/eslint"],
+  modules: ["@nuxt/ui", "nuxt-auth-utils", "dayjs-nuxt"],
 
   // Do NOT read process.env here: values would be frozen into the build output.
   // Leave defaults empty and set them at runtime with NUXT_* env vars, e.g.
@@ -34,8 +34,6 @@ export default defineNuxtConfig({
       },
     },
   },
-
-  eslint: {},
 
   vite: {
     optimizeDeps: {

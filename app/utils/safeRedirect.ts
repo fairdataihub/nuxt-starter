@@ -10,6 +10,7 @@ export function safeRedirect(target: unknown, fallback = FALLBACK): string {
   if (typeof target !== "string" || !target.startsWith("/")) return fallback;
 
   // Browsers treat `\` as `/` and strip tabs/newlines, so reject them outright
+  // oxlint-disable-next-line no-control-regex
   if (/[\\\u0000-\u001F\u007F]/.test(target) || target.startsWith("//")) {
     return fallback;
   }

@@ -177,7 +177,7 @@ const uiFeatures = ref([
               {{ item.label }}
             </span>
 
-            <div class="bg-elevated h-2 flex-1 overflow-hidden rounded-full">
+            <div class="h-2 flex-1 overflow-hidden rounded-full bg-elevated">
               <div
                 class="h-full rounded-full"
                 :style="{
@@ -188,12 +188,12 @@ const uiFeatures = ref([
             </div>
 
             <span
-              class="text-muted w-10 shrink-0 text-right text-sm tabular-nums"
+              class="w-10 shrink-0 text-right text-sm text-muted tabular-nums"
             >
               {{ item.count }}
             </span>
 
-            <code class="text-muted hidden w-20 shrink-0 text-xs sm:block">
+            <code class="hidden w-20 shrink-0 text-xs text-muted sm:block">
               {{ item.color }}
             </code>
           </li>
