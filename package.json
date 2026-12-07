@@ -20,7 +20,8 @@
     "postinstall": "nuxt prepare && prisma generate",
     "reset": "rimraf node_modules && rimraf .nuxt && rimraf .output && rimraf dist && pnpm install",
     "l-reset": "rm -rf node_modules && rm -rf .nuxt && rm -rf .output && rm -rf dist && pnpm install",
-    "prune-branches": "git removed-branches --prune --force"
+    "prune-branches": "git removed-branches --prune --force",
+    "git-removed-branches": "git removed-branches"
   },
   "dependencies": {
     "@paralleldrive/cuid2": "3.3.0",
@@ -58,6 +59,7 @@
     "eslint-plugin-prettier": "5.5.7",
     "eslint-plugin-unused-imports": "4.4.1",
     "eslint-plugin-vue": "10.12.1",
+    "git-removed-branches": "2.3.1",
     "nuxt": "4.6.4",
     "nuxt-auth-utils": "0.6.2",
     "prettier": "3.10.1",
