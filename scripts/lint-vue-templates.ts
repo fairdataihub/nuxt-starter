@@ -44,6 +44,9 @@ interface Problem {
 
 const fix = process.argv.includes("--fix");
 
+/** Elements whose whitespace-only content is meaningful. */
+const WHITESPACE_SENSITIVE = new Set(["pre", "textarea"]);
+
 const files = globSync("**/*.vue", {
   exclude: [
     "**/node_modules/**",
@@ -65,7 +68,12 @@ function startTagEnd(source: string, node: TemplateNode): number {
   return source.indexOf(">", from);
 }
 
-function checkSelfClosing(source: string, node: TemplateNode, out: Problem[]) {
+function checkSelfClosing(
+  source: string,
+  node: TemplateNode,
+  out: Problem[],
+  inPre: boolean,
+) {
   if (node.isSelfClosing) {
     return;
   }
@@ -78,7 +86,15 @@ function checkSelfClosing(source: string, node: TemplateNode, out: Problem[]) {
     .slice(gt + 1, end)
     .replace(new RegExp(`</${node.tag}\\s*>$`), "");
 
-  if (inner.trim() !== "") {
+  // Whitespace inside <pre> (including nested tags like <pre><code>) and
+  // <textarea> renders or is the default value, so only treat those as empty
+  // when there is nothing at all between the tags.
+  const content =
+    inPre || WHITESPACE_SENSITIVE.has(node.tag?.toLowerCase() ?? "")
+      ? inner
+      : inner.trim();
+
+  if (content !== "") {
     return;
   }
 
@@ -111,6 +127,12 @@ function checkPadding(
       continue;
     }
 
+    // Text or {{ interpolation }} between the tags means they aren't adjacent
+    // siblings; a blank line there would be inserted into content.
+    if (gap.replace(/<!--[\s\S]*?-->/g, "").trim() !== "") {
+      continue;
+    }
+
     // A comment between the tags belongs to the next tag, so the blank line
     // must come before the first comment.
     const firstComment = children.find(
@@ -124,13 +146,19 @@ function checkPadding(
       firstComment?.loc.start.offset ?? next.loc.start.offset,
     );
 
-    if (/\n[ \t]*\n/.test(before)) {
+    // [ \t\r]: a CRLF blank line is "\r\n\r\n".
+    if (/\n[ \t\r]*\n/.test(before)) {
       continue;
     }
 
     out.push({
       column: next.loc.start.column,
-      fix: { end: prev.loc.end.offset, start: prev.loc.end.offset, text: "\n" },
+      fix: {
+        end: prev.loc.end.offset,
+        start: prev.loc.end.offset,
+        // Match the file's line endings so CRLF files stay consistent.
+        text: source.includes("\r\n") ? "\r\n" : "\n",
+      },
       line: next.loc.start.line,
       message: `Expected a blank line before <${next.tag}>.`,
       rule: "padding-line-between-tags",
@@ -138,18 +166,26 @@ function checkPadding(
   }
 }
 
-function walk(source: string, node: TemplateNode, out: Problem[]) {
+function walk(
+  source: string,
+  node: TemplateNode,
+  out: Problem[],
+  inPre = false,
+) {
   const children = node.children ?? [];
 
-  checkPadding(source, children, out);
+  // A blank line between tags inside <pre> would render, so skip padding there.
+  if (!inPre) {
+    checkPadding(source, children, out);
+  }
 
   for (const child of children) {
     if (child.type !== ELEMENT) {
       continue;
     }
 
-    checkSelfClosing(source, child, out);
-    walk(source, child, out);
+    checkSelfClosing(source, child, out, inPre);
+    walk(source, child, out, inPre || child.tag?.toLowerCase() === "pre");
   }
 }
 
