@@ -2,6 +2,10 @@
 export default defineNuxtConfig({
   compatibilityDate: "2025-01-16",
 
+  colorMode: {
+    storageKey: "nuxt-starter-color-mode",
+  },
+
   css: ["~/assets/css/main.css"],
 
   devtools: { enabled: true },

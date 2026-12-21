@@ -114,6 +114,10 @@ const uiFeatures = ref([
       :links="links"
     />
 
+    <UContainer class="mb-10">
+      <MarqueeExample />
+    </UContainer>
+
     <UContainer class="mb-20">
       <UPageGrid>
         <UPageCard
@@ -154,6 +158,19 @@ const uiFeatures = ref([
           icon="i-lucide-database-zap"
         />
       </UPageGrid>
+    </UContainer>
+
+    <UContainer class="my-10">
+      <UPageCard
+        title="Lottie animations"
+        description="Render Lottie JSON animations with vue3-lottie. See app/components/LottieExample.vue."
+        icon="i-lucide-clapperboard"
+        orientation="horizontal"
+      >
+        <div class="flex justify-center">
+          <LottieExample />
+        </div>
+      </UPageCard>
     </UContainer>
 
     <UContainer class="my-10">
