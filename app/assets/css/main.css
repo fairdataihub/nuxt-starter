@@ -2,6 +2,14 @@
 @import "tailwindcss";
 @plugin "@tailwindcss/typography";
 
+/* Color font that highlights code by itself: https://geist-mono-highlight.vercel.app */
+@font-face {
+  font-family: "Geist Mono Highlight";
+  src: url("../fonts/geist-mono-highlight/GeistMonoHighlight.woff2")
+    format("woff2");
+  font-display: swap;
+}
+
 :root {
   --ui-radius: var(--radius-lg);
   --ui-container: var(--container-7xl);
@@ -41,6 +49,24 @@ body {
 
 pre {
   @apply text-xs whitespace-pre-wrap;
+}
+
+pre,
+pre code {
+  font-family: "Geist Mono Highlight", monospace;
+  font-kerning: none;
+  /* 0 = off, 1 = Vercel, 2-6 = other themes */
+  font-variation-settings: "THME" 1;
+}
+
+pre {
+  font-palette: light;
+}
+
+/* Typography gives .prose code blocks a dark background in both color modes */
+.dark pre,
+.prose pre {
+  font-palette: dark;
 }
 
 .bg-wrapper {

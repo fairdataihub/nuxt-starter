@@ -31,9 +31,9 @@ const gradientColor = computed(() =>
       <div
         v-for="item in items"
         :key="item.label"
-        class="mx-3 flex items-center gap-2 rounded-lg border border-default px-4 py-2"
+        class="border-default mx-3 flex items-center gap-2 rounded-lg border px-4 py-2"
       >
-        <UIcon :name="item.icon" class="size-5 text-primary" />
+        <UIcon :name="item.icon" class="text-primary size-5" />
 
         <span class="font-medium">{{ item.label }}</span>
       </div>
