@@ -3,9 +3,16 @@ import type { NavigationMenuItem } from "@nuxt/ui";
 
 const { clear } = useUserSession();
 const route = useRoute();
+const toast = useToast();
 
 const logout = async () => {
   await clear();
+
+  toast.add({
+    title: "You've been logged out",
+    icon: "material-symbols:check-circle-outline",
+  });
+
   await navigateTo("/login");
 };
 

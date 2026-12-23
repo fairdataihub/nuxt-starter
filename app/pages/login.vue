@@ -7,6 +7,9 @@ const route = useRoute();
 
 const redirectTo = safeRedirect(route.query.redirect);
 
+// The auth middleware only sets `redirect` when it blocks a protected page
+const loginRequired = computed(() => !!route.query.redirect);
+
 if (loggedIn.value) {
   await navigateTo(redirectTo);
 }
@@ -88,6 +91,16 @@ async function onSubmit(event: FormSubmitEvent<Schema>) {
           </NuxtLink>
         </p>
       </div>
+
+      <UAlert
+        v-if="loginRequired"
+        color="error"
+        variant="soft"
+        role="alert"
+        icon="i-heroicons-exclamation-triangle"
+        title="Please log in to access that page."
+        class="mt-6"
+      />
 
       <UForm
         :schema="schema"
